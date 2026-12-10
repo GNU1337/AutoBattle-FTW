@@ -1,0 +1,6 @@
+import { ALL_STAGES, ENV_TRAIT_INFO, ENEMY_TEMPLATES, ZONE_1_STAGES, ZONE_2_STAGES, ZONE_3_STAGES } from './stages';
+import { StageNodeDef } from '../types/game';
+
+export { ALL_STAGES, ENV_TRAIT_INFO, ENEMY_TEMPLATES, ZONE_1_STAGES, ZONE_2_STAGES, ZONE_3_STAGES };
+
+export const STAGE_NODE_FALLBACK: StageNodeDef = ZONE_1_STAGES[0];

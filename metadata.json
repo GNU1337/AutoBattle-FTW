@@ -1,0 +1,6 @@
+{
+  "name": "AutoBattleGotMeKilledCopy",
+  "description": "En 100 % gratis, mobilförst roguelike auto-battler med extraction-mekanik anpassad för iPhone Safari.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
