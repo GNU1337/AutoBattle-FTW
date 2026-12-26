@@ -322,3 +322,45 @@ export function applyRunOutcomeToSave(save: SaveState, run: DungeonRunState): {
     rewardBeer,
   };
 }
+
+const RUN_STORAGE_KEY = 'abgmk_run_v1';
+
+/** Persist an in-progress dungeon run so it survives a restart. */
+export function persistRunState(run: DungeonRunState | null): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (!run || run.status !== 'running') {
+      window.localStorage.removeItem(RUN_STORAGE_KEY);
+      return;
+    }
+    window.localStorage.setItem(RUN_STORAGE_KEY, JSON.stringify(run));
+  } catch {
+    // Ignore storage quota issues
+  }
+}
+
+/** Load a saved in-progress run, or null if none / invalid / finished. */
+export function loadRunState(): DungeonRunState | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(RUN_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as DungeonRunState;
+    if (!parsed || parsed.status !== 'running' || typeof parsed.floor !== 'number') {
+      window.localStorage.removeItem(RUN_STORAGE_KEY);
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export function clearRunState(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(RUN_STORAGE_KEY);
+  } catch {
+    // Ignore
+  }
+}
