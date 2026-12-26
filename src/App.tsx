@@ -22,7 +22,9 @@ import {
   applyRunOutcomeToSave,
   createNewAdventurerProfile,
   createStarterSave,
+  loadRunState,
   loadSaveState,
+  persistRunState,
   persistSaveState,
 } from './store/saveStore';
 import { BaseStats, BoonDef, CostumeId, DungeonRunState, GearSlot, SaveState, WeaponType } from './types/game';
@@ -37,11 +39,11 @@ export default function App() {
     soundEngine.muted = loaded.soundMuted;
     return loaded;
   });
-  const [screen, setScreen] = useState<ScreenMode>('camp');
+  const [screen, setScreen] = useState<ScreenMode>(() => (loadRunState() ? 'dungeon' : 'camp'));
   const [selectedStageId, setSelectedStageId] = useState<string>('1-1');
   const [prepStageId, setPrepStageId] = useState<string | null>(null);
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
-  const [run, setRun] = useState<DungeonRunState | null>(null);
+  const [run, setRun] = useState<DungeonRunState | null>(() => loadRunState());
   const [speed, setSpeed] = useState<1 | 2 | 4>(1);
   const [outcomeSummary, setOutcomeSummary] = useState<{
     lostNames: string[];
@@ -51,6 +53,10 @@ export default function App() {
   } | null>(null);
 
   const adventurer = save.adventurers.find((a) => a.id === save.activeAdventurerId) || save.adventurers[0];
+
+  useEffect(() => {
+    persistRunState(run);
+  }, [run]);
 
   useEffect(() => {
     persistSaveState(save);
